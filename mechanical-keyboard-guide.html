@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机械键盘选购指南 — 图解版</title>
+<style>
+  :root {
+    --bg: #faf8f3;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --rule: #e6e1d6;
+    --accent: #b8410e;
+    --accent-soft: #fbeadf;
+    --good: #2d6a4f;
+    --bad: #9d2222;
+    --code-bg: #f1ede3;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: ui-serif, "Songti SC", "STSong", Georgia, serif;
+    line-height: 1.65; font-size: 17px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 80px; }
+
+  header.page { border-bottom: 1px solid var(--rule); padding-bottom: 28px; margin-bottom: 36px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 10px;
+  }
+  h1 { font-size: 38px; line-height: 1.2; margin: 0 0 14px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lede { font-size: 19px; color: var(--muted); margin: 0; max-width: 70ch; }
+
+  h2 { font-size: 26px; margin: 56px 0 6px; font-weight: 600; }
+  h2 .num { color: var(--accent); font-family: ui-monospace, monospace; font-size: 14px; margin-right: 10px; vertical-align: 0.2em; }
+  .section-lede { color: var(--muted); margin: 0 0 18px; }
+  h3 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  p { margin: 0 0 12px; }
+
+  .grid { display: grid; gap: 14px; }
+  .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 820px) { .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .grid.cols-2, .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 16px; display: flex; flex-direction: column;
+  }
+  .card .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px;
+    letter-spacing: 0.08em; color: var(--muted);
+  }
+  .card h3 { margin-top: 4px; }
+  .card .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.6; }
+  .card .figure {
+    background: var(--bg); border-radius: 6px; padding: 16px; margin: 0 0 14px;
+    display: flex; align-items: center; justify-content: center; min-height: 130px;
+  }
+  .card .figure svg { display: block; max-width: 100%; height: auto; }
+  .card .pros, .card .cons { font-size: 13px; line-height: 1.55; }
+  .card .pros { color: var(--good); }
+  .card .cons { color: var(--bad); margin-top: 4px; }
+  .card .pros::before { content: "+ "; }
+  .card .cons::before { content: "− "; }
+  .card.accent { border-color: var(--accent); background: var(--accent-soft); }
+
+  .product-link {
+    display: inline-block; margin-top: 12px; padding: 7px 14px;
+    background: var(--ink); color: white; border-radius: 4px;
+    font-family: ui-sans-serif, "PingFang SC", system-ui, sans-serif;
+    font-size: 12px; font-weight: 500; text-decoration: none;
+  }
+  .product-link:hover { background: var(--accent); color: white; }
+  .product-link::after { content: " →"; }
+  .card.accent .product-link { background: var(--accent); }
+  .card.accent .product-link:hover { background: var(--ink); }
+
+  .lang-switch {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px; margin: 0 0 18px;
+  }
+  .lang-switch a { color: var(--accent); text-decoration: none; }
+  .lang-switch a:hover { text-decoration: underline; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: ui-monospace, monospace; font-size: 12px; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  .curves { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; }
+  .ladder { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 22px; margin-top: 8px; }
+
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); text-align: center; }
+  footer code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; }
+
+  .tldr {
+    background: var(--accent-soft); border-left: 3px solid var(--accent);
+    padding: 14px 18px; border-radius: 0 6px 6px 0; margin: 18px 0;
+    font-size: 15px;
+  }
+  .tldr strong { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <p class="eyebrow">Product_Picks · 参考资料</p>
+  <h1>机械键盘<em>选购指南</em></h1>
+  <p class="lede">每一个真正重要的属性,都用图来说明。没有营销话术 —— 只讲每个选项对你的手指、耳朵和桌面意味着什么。</p>
+  <p class="lang-switch"><a href="./mechanical-keyboard-guide.html">English version →</a></p>
+</header>
+
+<!-- ============== 1. 尺寸与布局 ============== -->
+<section>
+  <h2><span class="num">01</span>尺寸与布局</h2>
+  <p class="section-lede">桌面占地与功能性的权衡。下图按比例绘制。</p>
+
+  <div class="grid cols-3">
+
+    <div class="card">
+      <div class="label">100% · 104键</div>
+      <h3>全尺寸</h3>
+      <p class="sub">字母区 + 数字小键盘 + 导航键 + F功能键</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="240">
+          <rect x="2" y="2" width="236" height="86" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="120" height="60" fill="#e6e1d6"/>
+          <rect x="8" y="8" width="120" height="10" fill="#e6e1d6"/>
+          <rect x="132" y="8" width="50" height="40" fill="#e6e1d6"/>
+          <rect x="132" y="60" width="50" height="22" fill="#e6e1d6"/>
+          <rect x="186" y="22" width="46" height="60" fill="#fbeadf" stroke="#b8410e" stroke-width="1"/>
+          <text x="209" y="56" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#b8410e">小键盘</text>
+        </svg>
+      </div>
+      <span class="pros">有数字小键盘,便于录入;布局熟悉</span>
+      <span class="cons">桌面占地大;右手到鼠标距离远</span>
+    </div>
+
+    <div class="card">
+      <div class="label">TKL · 87键</div>
+      <h3>80%(TKL)</h3>
+      <p class="sub">去掉数字小键盘</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="190">
+          <rect x="2" y="2" width="186" height="86" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="120" height="60" fill="#e6e1d6"/>
+          <rect x="8" y="8" width="120" height="10" fill="#e6e1d6"/>
+          <rect x="132" y="8" width="50" height="40" fill="#e6e1d6"/>
+          <rect x="132" y="60" width="50" height="22" fill="#e6e1d6"/>
+        </svg>
+      </div>
+      <span class="pros">鼠标更近;F功能键仍完整</span>
+      <span class="cons">没有小键盘</span>
+    </div>
+
+    <div class="card">
+      <div class="label">75% · 约82键</div>
+      <h3>75配列</h3>
+      <p class="sub">紧凑布局,带F功能键和方向键</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="170">
+          <rect x="2" y="2" width="166" height="86" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="125" height="60" fill="#e6e1d6"/>
+          <rect x="8" y="8" width="125" height="10" fill="#e6e1d6"/>
+          <rect x="137" y="8" width="25" height="74" fill="#e6e1d6"/>
+        </svg>
+      </div>
+      <span class="pros">紧凑且功能完整</span>
+      <span class="cons">按键较密;需要适应期</span>
+    </div>
+
+    <div class="card">
+      <div class="label">65% · 约68键</div>
+      <h3>65配列</h3>
+      <p class="sub">无F功能键,保留方向键</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="155">
+          <rect x="2" y="2" width="150" height="86" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="115" height="60" fill="#e6e1d6"/>
+          <rect x="127" y="22" width="20" height="60" fill="#e6e1d6"/>
+        </svg>
+      </div>
+      <span class="pros">小巧便携</span>
+      <span class="cons">F功能键需通过Fn层切换</span>
+    </div>
+
+    <div class="card">
+      <div class="label">60% · 61键</div>
+      <h3>60配列</h3>
+      <p class="sub">无F功能键、无方向键、无导航键</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="140">
+          <rect x="2" y="2" width="135" height="86" rx="4" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="119" height="60" fill="#e6e1d6"/>
+        </svg>
+      </div>
+      <span class="pros">桌面最大化;极简</span>
+      <span class="cons">几乎所有快捷键都需要Fn层</span>
+    </div>
+
+    <div class="card">
+      <div class="label">Alice / 分体式</div>
+      <h3>人体工学</h3>
+      <p class="sub">外八字或左右分体</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="200">
+          <g transform="translate(8 14) rotate(-8 60 30)">
+            <rect width="100" height="60" rx="4" fill="#e6e1d6" stroke="#1a1a1a" stroke-width="1.2"/>
+          </g>
+          <g transform="translate(120 14) rotate(8 50 30)">
+            <rect width="100" height="60" rx="4" fill="#e6e1d6" stroke="#1a1a1a" stroke-width="1.2"/>
+          </g>
+        </svg>
+      </div>
+      <span class="pros">手腕舒适;符合人体工学</span>
+      <span class="cons">学习曲线陡;可选型号少</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== 2. 连接方式 ============== -->
+<section>
+  <h2><span class="num">02</span>连接方式</h2>
+  <p class="section-lede">延迟与灵活性的取舍。</p>
+
+  <div class="grid cols-3">
+
+    <div class="card">
+      <div class="label">有线</div>
+      <h3>USB-C 线缆</h3>
+      <div class="figure">
+        <svg viewBox="0 0 200 80" width="200">
+          <rect x="20" y="28" width="60" height="24" rx="4" fill="#1a1a1a"/>
+          <text x="50" y="44" text-anchor="middle" fill="white" font-family="ui-sans-serif" font-size="9">键盘</text>
+          <path d="M 80 40 C 110 40, 110 40, 140 40" stroke="#1a1a1a" stroke-width="2" fill="none"/>
+          <rect x="140" y="34" width="40" height="12" rx="2" fill="#b8410e"/>
+          <text x="160" y="43" text-anchor="middle" fill="white" font-family="ui-sans-serif" font-size="8">USB-C</text>
+        </svg>
+      </div>
+      <span class="pros">零延迟;无需电池;即插即用</span>
+      <span class="cons">桌面有线缆</span>
+    </div>
+
+    <div class="card">
+      <div class="label">2.4 GHz 无线</div>
+      <h3>USB 接收器</h3>
+      <div class="figure">
+        <svg viewBox="0 0 200 80" width="200">
+          <rect x="20" y="28" width="60" height="24" rx="4" fill="#1a1a1a"/>
+          <text x="50" y="44" text-anchor="middle" fill="white" font-family="ui-sans-serif" font-size="9">键盘</text>
+          <path d="M 90 35 Q 110 25 130 35" stroke="#b8410e" stroke-width="1.5" fill="none"/>
+          <path d="M 90 40 Q 110 30 130 40" stroke="#b8410e" stroke-width="1.5" fill="none"/>
+          <path d="M 90 45 Q 110 35 130 45" stroke="#b8410e" stroke-width="1.5" fill="none"/>
+          <rect x="140" y="34" width="30" height="12" rx="2" fill="#1a1a1a"/>
+          <text x="155" y="43" text-anchor="middle" fill="white" font-family="ui-sans-serif" font-size="8">电脑</text>
+        </svg>
+      </div>
+      <span class="pros">约1ms延迟;高轮询率</span>
+      <span class="cons">占用一个USB口;需要充电</span>
+    </div>
+
+    <div class="card">
+      <div class="label">蓝牙</div>
+      <h3>多设备切换</h3>
+      <div class="figure">
+        <svg viewBox="0 0 200 80" width="200">
+          <rect x="20" y="28" width="60" height="24" rx="4" fill="#1a1a1a"/>
+          <text x="50" y="44" text-anchor="middle" fill="white" font-family="ui-sans-serif" font-size="9">键盘</text>
+          <path d="M 90 32 Q 110 20 130 32" stroke="#6b6b6b" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+          <path d="M 90 40 Q 110 28 130 40" stroke="#6b6b6b" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+          <path d="M 90 48 Q 110 36 130 48" stroke="#6b6b6b" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+          <rect x="135" y="14" width="40" height="20" rx="2" fill="#1a1a1a"/>
+          <text x="155" y="27" text-anchor="middle" fill="white" font-family="ui-sans-serif" font-size="8">手机</text>
+          <rect x="135" y="42" width="40" height="20" rx="2" fill="#1a1a1a"/>
+          <text x="155" y="55" text-anchor="middle" fill="white" font-family="ui-sans-serif" font-size="8">笔记本</text>
+        </svg>
+      </div>
+      <span class="pros">多设备配对;支持手机/平板</span>
+      <span class="cons">5–15ms延迟;偶尔断连</span>
+    </div>
+
+  </div>
+
+  <div class="tldr"><strong>建议:</strong>选三模键盘(有线 + 2.4GHz + 蓝牙),仅多花约 ¥150,就能同时拥有三种连接方式。除非长期固定在桌面使用,否则默认选三模。</div>
+</section>
+
+<!-- ============== 3. 轴体类型 ============== -->
+<section>
+  <h2><span class="num">03</span>轴体类型</h2>
+  <p class="section-lede">最影响打字手感的单一因素。下图为压力(克)与行程(毫米)的关系曲线。</p>
+
+  <div class="curves">
+    <svg viewBox="0 0 720 280" width="100%">
+      <defs>
+        <style>
+          .axis { stroke: #6b6b6b; stroke-width: 1; }
+          .gridline { stroke: #e6e1d6; stroke-width: 1; }
+          .axis-lbl { font: 11px ui-monospace, monospace; fill: #6b6b6b; }
+          .curve { fill: none; stroke-width: 2.2; }
+          .curve.linear { stroke: #2d6a4f; }
+          .curve.tactile { stroke: #b8410e; }
+          .curve.clicky { stroke: #6a3d9a; }
+          .curve-lbl { font: 13px ui-serif, Georgia; }
+          .curve-lbl.linear { fill: #2d6a4f; }
+          .curve-lbl.tactile { fill: #b8410e; }
+          .curve-lbl.clicky { fill: #6a3d9a; }
+        </style>
+      </defs>
+      <line class="gridline" x1="60" y1="40" x2="680" y2="40"/>
+      <line class="gridline" x1="60" y1="100" x2="680" y2="100"/>
+      <line class="gridline" x1="60" y1="160" x2="680" y2="160"/>
+      <line class="gridline" x1="60" y1="220" x2="680" y2="220"/>
+      <line class="axis" x1="60" y1="240" x2="680" y2="240"/>
+      <line class="axis" x1="60" y1="20" x2="60" y2="240"/>
+      <text class="axis-lbl" x="50" y="44" text-anchor="end">80g</text>
+      <text class="axis-lbl" x="50" y="104" text-anchor="end">60g</text>
+      <text class="axis-lbl" x="50" y="164" text-anchor="end">40g</text>
+      <text class="axis-lbl" x="50" y="224" text-anchor="end">20g</text>
+      <text class="axis-lbl" x="20" y="130" transform="rotate(-90 20 130)">压力 →</text>
+      <text class="axis-lbl" x="60" y="258">0mm</text>
+      <text class="axis-lbl" x="200" y="258">1mm(触发)</text>
+      <text class="axis-lbl" x="370" y="258">2mm</text>
+      <text class="axis-lbl" x="525" y="258">3mm</text>
+      <text class="axis-lbl" x="630" y="258">4mm(触底)</text>
+      <path class="curve linear" d="M 60 220 L 680 80"/>
+      <text class="curve-lbl linear" x="690" y="84">线性(红轴)</text>
+      <path class="curve tactile" d="M 60 220 Q 130 200, 200 110 Q 260 80, 340 140 Q 420 130, 680 60"/>
+      <text class="curve-lbl tactile" x="690" y="64">段落(茶轴)</text>
+      <path class="curve clicky" d="M 60 220 Q 130 200, 200 80 L 220 80 Q 240 80, 260 150 Q 330 140, 680 50"/>
+      <text class="curve-lbl clicky" x="690" y="54">点击(青轴)</text>
+      <circle cx="215" cy="110" r="3" fill="#b8410e"/>
+      <text class="axis-lbl" x="225" y="98" fill="#b8410e">段落感</text>
+      <circle cx="210" cy="80" r="3" fill="#6a3d9a"/>
+      <text class="axis-lbl" x="135" y="68" fill="#6a3d9a">咔嗒声</text>
+    </svg>
+  </div>
+
+  <div class="grid cols-3" style="margin-top: 14px;">
+    <div class="card">
+      <div class="label" style="color:#2d6a4f;">线性(红轴类)</div>
+      <h3>触感顺滑,无段落</h3>
+      <p class="sub">代表:Cherry红轴、Gateron Oil King、HMX Macchiato</p>
+      <span class="pros">触发快速;声音偏沉闷("thock")</span>
+      <span class="cons">无回馈反馈,容易触底</span>
+    </div>
+    <div class="card accent">
+      <div class="label" style="color:#b8410e;">段落(茶轴类)★</div>
+      <h3>中段有明显段落感</h3>
+      <p class="sub">代表:Boba U4T、WS Morandi、Baby Kangaroo</p>
+      <span class="pros">长时间打字不易疲劳;反馈清晰</span>
+      <span class="cons">游戏中略慢于线性</span>
+    </div>
+    <div class="card">
+      <div class="label" style="color:#6a3d9a;">点击(青轴类)</div>
+      <h3>段落 + 咔嗒响声</h3>
+      <p class="sub">代表:Kailh Box Jade、NovelKeys Sherbet</p>
+      <span class="pros">声音悦耳;反馈清脆</span>
+      <span class="cons">非常吵 —— 不适合开放办公室</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 4. 定位结构 ============== -->
+<section>
+  <h2><span class="num">04</span>定位结构</h2>
+  <p class="section-lede">PCB(电路板)在外壳内的安装方式。决定键盘的回弹、声音和整体手感。</p>
+
+  <div class="grid cols-3">
+
+    <div class="card">
+      <div class="label">入门级</div>
+      <h3>板式定位(Tray Mount)</h3>
+      <div class="figure">
+        <svg viewBox="0 0 240 100" width="220">
+          <rect x="10" y="60" width="220" height="30" rx="3" fill="#e6e1d6" stroke="#1a1a1a"/>
+          <rect x="40" y="50" width="6" height="20" fill="#1a1a1a"/>
+          <rect x="100" y="50" width="6" height="20" fill="#1a1a1a"/>
+          <rect x="160" y="50" width="6" height="20" fill="#1a1a1a"/>
+          <rect x="200" y="50" width="6" height="20" fill="#1a1a1a"/>
+          <rect x="20" y="40" width="200" height="10" fill="#b8410e"/>
+          <rect x="10" y="20" width="220" height="10" rx="3" fill="#e6e1d6" stroke="#1a1a1a"/>
+          <text x="120" y="14" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#6b6b6b">直接螺丝固定在底壳</text>
+        </svg>
+      </div>
+      <span class="pros">便宜,简单</span>
+      <span class="cons">回弹生硬,声音空洞</span>
+    </div>
+
+    <div class="card">
+      <div class="label">早期客制化标配</div>
+      <h3>顶部定位(Top Mount)</h3>
+      <div class="figure">
+        <svg viewBox="0 0 240 100" width="220">
+          <rect x="10" y="60" width="220" height="30" rx="3" fill="#e6e1d6" stroke="#1a1a1a"/>
+          <rect x="10" y="20" width="220" height="10" rx="3" fill="#e6e1d6" stroke="#1a1a1a"/>
+          <rect x="30" y="30" width="180" height="6" fill="#1a1a1a"/>
+          <rect x="40" y="36" width="6" height="6" fill="#1a1a1a"/>
+          <rect x="194" y="36" width="6" height="6" fill="#1a1a1a"/>
+          <rect x="20" y="42" width="200" height="10" fill="#b8410e"/>
+          <text x="120" y="76" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="white">定位板固定在上盖</text>
+        </svg>
+      </div>
+      <span class="pros">坚实,声音清晰</span>
+      <span class="cons">比Gasket更硬</span>
+    </div>
+
+    <div class="card accent">
+      <div class="label">当前高端标配</div>
+      <h3>Gasket 结构(垫片定位)★</h3>
+      <div class="figure">
+        <svg viewBox="0 0 240 100" width="220">
+          <rect x="10" y="60" width="220" height="30" rx="3" fill="#e6e1d6" stroke="#1a1a1a"/>
+          <rect x="10" y="20" width="220" height="10" rx="3" fill="#e6e1d6" stroke="#1a1a1a"/>
+          <rect x="30" y="30" width="180" height="4" fill="#b8410e" opacity="0.5" rx="2"/>
+          <rect x="30" y="52" width="180" height="4" fill="#b8410e" opacity="0.5" rx="2"/>
+          <rect x="20" y="36" width="200" height="6" fill="#1a1a1a"/>
+          <rect x="20" y="42" width="200" height="10" fill="#b8410e"/>
+          <text x="120" y="76" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="white">定位板悬浮在橡胶垫片之间</text>
+        </svg>
+      </div>
+      <span class="pros">手感柔软有回弹;声音深沉</span>
+      <span class="cons">制造成本更高</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== 5. 键帽配列 ============== -->
+<section>
+  <h2><span class="num">05</span>键帽配列(高度与形状)</h2>
+  <p class="section-lede">键帽的侧视图。影响人体工学和桌面观感。</p>
+
+  <div class="grid cols-4">
+
+    <div class="card">
+      <div class="label">最常见</div>
+      <h3>Cherry 高度</h3>
+      <div class="figure">
+        <svg viewBox="0 0 200 80" width="180">
+          <path d="M 20 50 L 30 30 L 60 30 L 70 50 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 70 55 L 78 35 L 108 35 L 116 55 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 116 50 L 122 30 L 152 30 L 158 50 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 158 45 L 162 28 L 192 28 L 196 45 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <line x1="10" y1="65" x2="200" y2="65" stroke="#6b6b6b" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <span class="pros">低矮舒适;最普及</span>
+      <span class="cons">对大多数人而言几乎无缺点</span>
+    </div>
+
+    <div class="card">
+      <div class="label">原厂标配</div>
+      <h3>OEM 高度</h3>
+      <div class="figure">
+        <svg viewBox="0 0 200 80" width="180">
+          <path d="M 20 55 L 30 25 L 60 25 L 70 55 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 70 60 L 78 30 L 108 30 L 116 60 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 116 55 L 122 25 L 152 25 L 158 55 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 158 50 L 162 22 L 192 22 L 196 50 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <line x1="10" y1="65" x2="200" y2="65" stroke="#6b6b6b" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <span class="pros">熟悉,普通键盘标配</span>
+      <span class="cons">比 Cherry 略高</span>
+    </div>
+
+    <div class="card">
+      <div class="label">复古风格</div>
+      <h3>SA 高度</h3>
+      <div class="figure">
+        <svg viewBox="0 0 200 80" width="180">
+          <path d="M 18 55 Q 25 10 45 10 Q 65 10 72 55 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 72 58 Q 78 15 95 15 Q 112 15 116 58 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 116 55 Q 122 8 140 8 Q 158 8 158 55 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 158 50 Q 162 5 180 5 Q 198 5 196 50 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <line x1="10" y1="65" x2="200" y2="65" stroke="#6b6b6b" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <span class="pros">外观漂亮;声音深沉(thock)</span>
+      <span class="cons">高度突出,需配腕托</span>
+    </div>
+
+    <div class="card">
+      <div class="label">人体工学</div>
+      <h3>MT3 高度</h3>
+      <div class="figure">
+        <svg viewBox="0 0 200 80" width="180">
+          <path d="M 18 50 L 22 18 Q 26 14 32 14 L 58 14 Q 66 14 70 18 L 72 50 Q 70 38 60 36 L 30 36 Q 22 38 20 50 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 72 55 L 76 22 Q 80 18 86 18 L 110 18 Q 116 18 120 22 L 122 55 Q 120 42 110 40 L 84 40 Q 76 42 74 55 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <path d="M 124 50 L 128 14 Q 132 10 138 10 L 162 10 Q 168 10 172 14 L 174 50 Q 172 38 162 36 L 136 36 Q 128 38 126 50 Z" fill="#fbeadf" stroke="#1a1a1a"/>
+          <line x1="10" y1="65" x2="200" y2="65" stroke="#6b6b6b" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <span class="pros">深凹设计贴合指尖</span>
+      <span class="cons">高度大;外观分两极</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== 6. 外壳材质 ============== -->
+<section>
+  <h2><span class="num">06</span>外壳材质</h2>
+  <p class="section-lede">重量、声音与耐用度。</p>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <div class="label">入门</div>
+      <h3>ABS 塑料</h3>
+      <span class="pros">轻、便宜、颜色丰富</span>
+      <span class="cons">声音空洞;按压时有形变</span>
+    </div>
+    <div class="card accent">
+      <div class="label">高端 ★</div>
+      <h3>CNC 铝合金</h3>
+      <span class="pros">坚固;声音浑厚("thock");~2 kg稳如磐石</span>
+      <span class="cons">沉重;不便携;价格高</span>
+    </div>
+    <div class="card">
+      <div class="label">RGB 爱好者</div>
+      <h3>PC 透明聚碳酸酯</h3>
+      <span class="pros">利于RGB扩散;声音温暖</span>
+      <span class="cons">较少见;有时显得太"玩具感"</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 7. 品牌定位 ============== -->
+<section>
+  <h2><span class="num">07</span>品牌定位</h2>
+  <p class="section-lede">从 ¥300 到 ¥10000+ 的价格阶梯。高端定位区是性价比拐点。</p>
+
+  <div class="ladder">
+    <svg viewBox="0 0 720 220" width="100%">
+      <defs>
+        <style>
+          .tier-rect { stroke: #1a1a1a; stroke-width: 1; }
+          .tier-lbl { font: 13px ui-serif, "Songti SC", Georgia; fill: #1a1a1a; font-weight: 600; }
+          .tier-sub { font: 11px ui-monospace, monospace; fill: #6b6b6b; }
+          .tier-price { font: 11px ui-monospace, monospace; fill: #6b6b6b; }
+        </style>
+      </defs>
+      <rect class="tier-rect" x="20" y="170" width="120" height="40" fill="#f1ede3"/>
+      <text class="tier-lbl" x="30" y="186">入门</text>
+      <text class="tier-sub" x="30" y="200">RK, Redragon, Aukey</text>
+      <text class="tier-price" x="30" y="160">¥200–600</text>
+
+      <rect class="tier-rect" x="150" y="140" width="130" height="70" fill="#e6e1d6"/>
+      <text class="tier-lbl" x="160" y="156">主流大牌</text>
+      <text class="tier-sub" x="160" y="170">罗技、海盗船、</text>
+      <text class="tier-sub" x="160" y="183">雷蛇、赛睿</text>
+      <text class="tier-price" x="160" y="130">¥600–1400</text>
+
+      <rect class="tier-rect" x="290" y="100" width="140" height="110" fill="#fbeadf" stroke="#b8410e" stroke-width="2"/>
+      <text class="tier-lbl" x="300" y="116" fill="#b8410e">发烧友 ★</text>
+      <text class="tier-sub" x="300" y="130">Keychron, NuPhy,</text>
+      <text class="tier-sub" x="300" y="143">Lofree, Akko</text>
+      <text class="tier-sub" x="300" y="160" fill="#b8410e">— 热插拔, QMK/VIA</text>
+      <text class="tier-price" x="300" y="90" fill="#b8410e">¥1000–3000(性价比拐点)</text>
+
+      <rect class="tier-rect" x="440" y="70" width="140" height="140" fill="#e6e1d6"/>
+      <text class="tier-lbl" x="450" y="86">游戏旗舰</text>
+      <text class="tier-sub" x="450" y="100">Wooting, Lemokey,</text>
+      <text class="tier-sub" x="450" y="113">GMMK, ASUS ROG</text>
+      <text class="tier-sub" x="450" y="130">— 磁轴/霍尔效应</text>
+      <text class="tier-price" x="450" y="60">¥1800–4000</text>
+
+      <rect class="tier-rect" x="590" y="30" width="110" height="180" fill="#f1ede3"/>
+      <text class="tier-lbl" x="600" y="46">客制化</text>
+      <text class="tier-sub" x="600" y="60">Mode, Cannonkeys,</text>
+      <text class="tier-sub" x="600" y="73">KBDfans, Norbauer</text>
+      <text class="tier-sub" x="600" y="90">— 团购,纯手工</text>
+      <text class="tier-price" x="600" y="20">¥3500–10000+</text>
+
+      <line x1="0" y1="210" x2="720" y2="210" stroke="#1a1a1a" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="tldr"><strong>¥3000以上边际收益急剧递减。</strong>从 ¥600 主流大牌升级到 ¥2000 发烧友档次提升巨大;从 ¥2000 到 ¥10000 则是渐进式改善。</div>
+</section>
+
+<!-- ============== 8. 实战推荐 ============== -->
+<section>
+  <h2><span class="num">08</span>实战推荐(评分)</h2>
+  <p class="section-lede">五款常见办公友好型键盘 —— 按前面讲过的所有属性逐项打分。</p>
+
+  <div class="grid cols-2">
+
+    <!-- Logitech Alto K98M -->
+    <div class="card accent">
+      <div class="label" style="color: var(--accent);">罗技 · 约 ¥1100 · ★ 最佳综合契合</div>
+      <h3>Alto Keys K98M</h3>
+      <p class="sub">98键紧凑全尺寸(含小键盘),UniCushion垫片定位,PBT键帽,热插拔,蓝牙 + 2.4GHz接收器。颜色:<strong>淡紫(Lilac)</strong>、米白、石墨。</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="240">
+          <rect x="2" y="2" width="236" height="86" rx="4" fill="#e6d5f0" stroke="#6a3d9a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="118" height="60" fill="#f5e8fa"/>
+          <rect x="8" y="8" width="118" height="10" fill="#f5e8fa"/>
+          <rect x="130" y="8" width="48" height="40" fill="#f5e8fa"/>
+          <rect x="130" y="60" width="48" height="22" fill="#f5e8fa"/>
+          <rect x="182" y="22" width="50" height="60" fill="#f5e8fa"/>
+          <text x="120" y="49" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#6a3d9a">淡紫</text>
+        </svg>
+      </div>
+      <span class="pros">含小键盘 · Gasket结构 · PBT键帽 · 热插拔 · 淡紫配色 · 大厂保修 · 12个月续航</span>
+      <span class="cons">98%紧凑布局(无空隙) · 仅白色背光 · 接收器占用一个USB口</span>
+      <a href="https://www.logitech.com/en-us/shop/p/alto-keys-k98m" class="product-link" target="_blank" rel="noopener">官网查看</a>
+    </div>
+
+    <!-- Razer Pro Type Ultra -->
+    <div class="card">
+      <div class="label">雷蛇 · 约 ¥1300</div>
+      <h3>Pro Type Ultra</h3>
+      <p class="sub">真·104键全尺寸,静音线性Razer黄轴(45g, 1.2mm触发),三模无线,自带柔软腕托。仅"水银白"。</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="240">
+          <rect x="2" y="2" width="236" height="86" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="118" height="60" fill="#f5f5f5"/>
+          <rect x="8" y="8" width="118" height="10" fill="#f5f5f5"/>
+          <rect x="130" y="8" width="48" height="40" fill="#f5f5f5"/>
+          <rect x="130" y="60" width="48" height="22" fill="#f5f5f5"/>
+          <rect x="182" y="22" width="50" height="60" fill="#f5f5f5"/>
+          <text x="120" y="49" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#6b6b6b">水银白</text>
+        </svg>
+      </div>
+      <span class="pros">静音线性(图书馆级安静) · 真全尺寸 · 三模(4台设备) · 自带腕托 · 214小时续航</span>
+      <span class="cons">ABS亲肤涂层键帽(会出油打油) · 板式定位(偏硬) · 仅白色 · 不支持热插拔</span>
+      <a href="https://www.razer.com/productivity/razer-pro-type-ultra" class="product-link" target="_blank" rel="noopener">雷蛇官网</a>
+    </div>
+
+    <!-- Lofree Dot Foundation -->
+    <div class="card">
+      <div class="label">Lofree · 约 ¥900</div>
+      <h3>Dot Foundation(粉底液)</h3>
+      <p class="sub">粉色复古设计,圆形复古键帽,Gateron Baby Raccoon线性(40g, 3.2mm),热插拔,三模。<strong>75配列 —— 无小键盘。</strong></p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="170">
+          <rect x="2" y="2" width="166" height="86" rx="4" fill="#fce0e6" stroke="#9d2222" stroke-width="1.2"/>
+          <rect x="8" y="22" width="123" height="60" fill="#ffeef2"/>
+          <rect x="8" y="8" width="123" height="10" fill="#ffeef2"/>
+          <rect x="135" y="8" width="27" height="74" fill="#ffeef2"/>
+          <text x="80" y="49" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#9d2222">粉色</text>
+        </svg>
+      </div>
+      <span class="pros">外观最可爱 · 粉嫩色调 · PBT键帽 · 14天续航(4000mAh) · 三模 · 热插拔</span>
+      <span class="cons"><strong>75配列 —— 没有数字小键盘</strong> · 塑料外壳 · 普通定位结构</span>
+      <a href="https://www.lofree.co/products/lofree-dot-foundation-mechanical-keyboard" class="product-link" target="_blank" rel="noopener">Lofree 官网</a>
+    </div>
+
+    <!-- Lofree Flow 100 -->
+    <div class="card">
+      <div class="label">Lofree · 约 ¥1500</div>
+      <h3>Flow 100</h3>
+      <p class="sub">高端矮轴全尺寸。全铝合金,Gasket结构(史上首款矮轴Gasket结构),Kailh POM轴,热升华PBT键帽。白色或黑色。</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="240">
+          <rect x="2" y="2" width="236" height="86" rx="4" fill="#f5f5f5" stroke="#1a1a1a" stroke-width="1.2"/>
+          <rect x="8" y="28" width="118" height="50" fill="#e6e1d6"/>
+          <rect x="8" y="14" width="118" height="10" fill="#e6e1d6"/>
+          <rect x="130" y="14" width="48" height="34" fill="#e6e1d6"/>
+          <rect x="130" y="56" width="48" height="22" fill="#e6e1d6"/>
+          <rect x="182" y="28" width="50" height="50" fill="#e6e1d6"/>
+          <text x="120" y="50" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8" fill="#6b6b6b">矮轴 · 铝合金</text>
+        </svg>
+      </div>
+      <span class="pros">高端铝合金 · Gasket结构 · POM轴(顺滑安静) · 热升华PBT · 五款中做工最好</span>
+      <span class="cons">仅白/黑(无亮色) · 矮轴手感独特 · 仅蓝牙无线(无2.4GHz)</span>
+      <a href="https://www.lofree.co/products/lofree-flow100" class="product-link" target="_blank" rel="noopener">Lofree 官网</a>
+    </div>
+
+    <!-- Keychron Q6 Pro Purple -->
+    <div class="card" style="border-color: #6a3d9a;">
+      <div class="label" style="color: #6a3d9a;">Keychron · 约 ¥1600 · ✦ 做工最佳</div>
+      <h3>Q6 Pro(紫色)</h3>
+      <p class="sub">客制化级别的全铝合金104键全尺寸,带旋钮。6063 CNC铝合金,Gasket结构,热插拔,KSA键帽(高球面PBT),通过Keychron Launcher支持QMK/VIA可编程。蓝牙 + 有线。</p>
+      <div class="figure">
+        <svg viewBox="0 0 240 90" width="240">
+          <rect x="2" y="2" width="236" height="86" rx="4" fill="#d4b8e8" stroke="#6a3d9a" stroke-width="1.2"/>
+          <rect x="8" y="22" width="108" height="60" fill="#e6d5f0"/>
+          <rect x="8" y="8" width="108" height="10" fill="#e6d5f0"/>
+          <rect x="120" y="8" width="48" height="40" fill="#e6d5f0"/>
+          <rect x="120" y="60" width="48" height="22" fill="#e6d5f0"/>
+          <rect x="172" y="22" width="46" height="60" fill="#e6d5f0"/>
+          <circle cx="226" cy="14" r="8" fill="#6a3d9a"/>
+          <text x="62" y="50" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#6a3d9a">紫色 · 铝合金</text>
+        </svg>
+      </div>
+      <span class="pros">全CNC铝合金(约2.3kg) · Gasket结构 · KSA高球面PBT · QMK/VIA可编程 · 旋钮 · 热插拔 · Keychron品控</span>
+      <span class="cons"><strong>声音大</strong>(铝壳 + KSA = 深沉thock感,不适合开放办公室) · 沉重 · 仅蓝牙无线(无2.4GHz) · 价格偏高</span>
+      <a href="https://www.amazon.com/Keychron-Full-Size-Mechanical-Hot-Swappable-Programmable/dp/B0G7Z12342" class="product-link" target="_blank" rel="noopener">Amazon 查看</a>
+    </div>
+
+  </div>
+
+  <h3 style="margin-top: 32px; margin-bottom: 8px;">规格对比表</h3>
+  <div style="overflow-x: auto;">
+  <table>
+    <thead>
+      <tr>
+        <th style="min-width: 130px;">属性</th>
+        <th style="background: var(--accent-soft);">Alto K98M ★</th>
+        <th>Pro Type Ultra</th>
+        <th>Dot Foundation</th>
+        <th>Flow 100</th>
+        <th style="background: #efe0fa;">Q6 Pro 紫色 ✦</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>布局</strong></td>
+        <td>98%(紧凑含小键盘)</td>
+        <td>100%全尺寸</td>
+        <td style="color: var(--bad);">75%(无小键盘)</td>
+        <td>100%矮轴</td>
+        <td>100%全尺寸 + 旋钮</td>
+      </tr>
+      <tr>
+        <td><strong>连接</strong></td>
+        <td>蓝牙 + 2.4GHz接收器</td>
+        <td>蓝牙 + 2.4GHz + 有线</td>
+        <td>蓝牙 + 2.4GHz + 有线</td>
+        <td>蓝牙 + 有线</td>
+        <td>蓝牙 + 有线</td>
+      </tr>
+      <tr>
+        <td><strong>轴体</strong></td>
+        <td>线性Marble轴(亦有点击版)</td>
+        <td>静音线性(45g)</td>
+        <td>线性(40g,偏轻)</td>
+        <td>线性/段落/点击 (POM)</td>
+        <td>Super Brown 段落轴(等)</td>
+      </tr>
+      <tr>
+        <td><strong>热插拔</strong></td>
+        <td>✓</td>
+        <td>✗</td>
+        <td>✓</td>
+        <td>✓</td>
+        <td>✓</td>
+      </tr>
+      <tr>
+        <td><strong>外壳</strong></td>
+        <td>透明塑料</td>
+        <td>塑料</td>
+        <td>塑料</td>
+        <td style="color: var(--good);">全铝合金</td>
+        <td style="color: var(--good);"><strong>CNC全铝合金(约2.3kg)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>定位结构</strong></td>
+        <td>Gasket(UniCushion)</td>
+        <td>板式</td>
+        <td>普通</td>
+        <td style="color: var(--good);">Gasket</td>
+        <td style="color: var(--good);">Gasket</td>
+      </tr>
+      <tr>
+        <td><strong>键帽</strong></td>
+        <td>PBT</td>
+        <td style="color: var(--bad);">ABS亲肤涂层</td>
+        <td>PBT</td>
+        <td>热升华 PBT</td>
+        <td>KSA高度 PBT(高球面)</td>
+      </tr>
+      <tr>
+        <td><strong>背光</strong></td>
+        <td>白色</td>
+        <td>白色</td>
+        <td>暖黄 + 多种灯效</td>
+        <td>白色 + RGB侧光</td>
+        <td>南向RGB</td>
+      </tr>
+      <tr>
+        <td><strong>颜色</strong></td>
+        <td style="color: #6a3d9a;"><strong>淡紫</strong>、米白、石墨</td>
+        <td>仅水银白</td>
+        <td style="color: #9d2222;"><strong>粉色</strong></td>
+        <td>白、黑</td>
+        <td style="color: #6a3d9a;"><strong>紫色</strong>、碳黑、贝壳白、银灰</td>
+      </tr>
+      <tr>
+        <td><strong>可编程?</strong></td>
+        <td>有限(Logi Options+)</td>
+        <td>Razer Synapse 宏功能</td>
+        <td>基础</td>
+        <td>基础</td>
+        <td style="color: var(--good);"><strong>QMK/VIA(可任意重映射)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>电池</strong></td>
+        <td>约12个月(关背光)</td>
+        <td>约214小时 / 13小时(满背光)</td>
+        <td>约14天</td>
+        <td>约40小时</td>
+        <td>约100小时(关背光)</td>
+      </tr>
+      <tr>
+        <td><strong>办公噪音?</strong></td>
+        <td>中等(线性) / 偏吵(点击)</td>
+        <td style="color: var(--good);">静音(办公最佳)</td>
+        <td>较安静(轻线性)</td>
+        <td>较安静(POM)</td>
+        <td style="color: var(--bad);"><strong>声音偏大</strong> —— 铝壳 + KSA = 深thock</td>
+      </tr>
+      <tr>
+        <td><strong>价格</strong></td>
+        <td>约 ¥1100</td>
+        <td>约 ¥1300</td>
+        <td>约 ¥900</td>
+        <td>约 ¥1500</td>
+        <td>约 ¥1600</td>
+      </tr>
+      <tr>
+        <td><strong>符合需求?</strong><br><span style="font-size:11px;color:var(--muted);">全尺寸 + 亮色 + 办公 + 品质</span></td>
+        <td style="background: var(--accent-soft); color: var(--accent);"><strong>★ 最佳综合</strong><br><span style="font-size:11px;">四项全中</span></td>
+        <td>3/4 — 不是亮色</td>
+        <td>3/4 — 非全尺寸</td>
+        <td>3/4 — 不是亮色</td>
+        <td style="background: #efe0fa; color: #6a3d9a;"><strong>✦ 做工最佳</strong><br><span style="font-size:11px;">3/4 — 办公偏吵</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="tldr">
+    <strong>"全尺寸 + 亮色 + 办公 + 好品质" 综合判断:</strong>
+    <ul style="margin: 8px 0 0; padding-left: 20px;">
+      <li><strong>★ 综合最佳 →</strong> <strong>罗技 Alto K98M 淡紫色</strong>。唯一同时满足四个条件 —— 亮色、Gasket结构、PBT键帽、办公环境足够安静。</li>
+      <li><strong>✦ 做工最佳 →</strong> <strong>Keychron Q6 Pro 紫色</strong>。真正的高端铝合金机身,支持QMK/VIA,紫色漂亮 —— 但开放办公室会有点吵。</li>
+      <li><strong>最安静 →</strong> <strong>雷蛇 Pro Type Ultra</strong>。静音线性轴,图书馆级安静。但只有白色。</li>
+      <li><strong>最可爱 →</strong> <strong>Lofree Dot Foundation</strong>。粉嫩 + 复古圆形键帽,但是 75 配列(没小键盘)。</li>
+    </ul>
+    Q6 Pro 还是 Alto K98M 的选择,本质上就一个问题:<strong>办公室有没有隔间?</strong>独立办公室 → Q6 Pro 紫色(做工占优)。开放办公 → Alto K98M 淡紫(安静到不打扰邻座)。
+  </div>
+</section>
+
+<!-- ============== 9. 真正重要的因素 ============== -->
+<section>
+  <h2><span class="num">09</span>真正影响体验的四个因素</h2>
+  <p class="section-lede">如果只优化四件事,按以下优先级来。</p>
+
+  <table>
+    <thead><tr><th>排序</th><th>属性</th><th>为什么最重要</th><th>预算紧张时能否妥协</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td><strong>轴体类型</strong></td>
+        <td>决定每一次敲击的手感。线性 vs 段落决定 8 小时打字后手指是否疲劳。</td>
+        <td>永远不要妥协。必须主动选择。</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td><strong>定位结构</strong></td>
+        <td>Gasket → 弹性十足。板式 → 生硬沉闷。每一下按键都能感觉到差异。</td>
+        <td>¥600 以下的键盘用板式可接受。</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td><strong>键帽配列 + 材质</strong></td>
+        <td>你的手指每秒都在接触。PBT 或双色注塑 ABS 才是认真做工。</td>
+        <td>预算紧张时,原厂 OEM 键帽也够用。</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td><strong>外壳材质</strong></td>
+        <td>铝合金 = 厚重感与稳定感;塑料 = 空洞。</td>
+        <td>便携小键盘上可妥协。</td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted);">—</td>
+        <td style="color:var(--muted);">RGB、轮询率、旋钮、品牌LOGO</td>
+        <td colspan="2" style="color:var(--muted);">属于个人偏好,不是核心功能。不要为此多付钱。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <p style="margin: 0 0 8px;">单页面自包含 <code>.html</code>,所有图示均为内嵌 SVG,无外部图片依赖。可离线打开,飞机上也能看,一年后依旧可用。</p>
+  <p style="margin: 0; font-size: 11px;">
+    产品规格来源(英文官网):
+    <a href="https://www.logitech.com/en-us/shop/p/alto-keys-k98m">Logitech Alto K98M</a> ·
+    <a href="https://www.razer.com/productivity/razer-pro-type-ultra">Razer Pro Type Ultra</a> ·
+    <a href="https://www.lofree.co/products/lofree-dot-foundation-mechanical-keyboard">Lofree Dot Foundation</a> ·
+    <a href="https://www.lofree.co/products/lofree-flow100">Lofree Flow 100</a> ·
+    <a href="https://www.keychron.com/products/keychron-q6-pro-qmk-via-wireless-custom-mechanical-keyboard">Keychron Q6 Pro</a>
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
